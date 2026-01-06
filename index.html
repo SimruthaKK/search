@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getform Message Box</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0078ff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Type your message:</h2>
+
+    <!-- Getform Form -->
+    <form id="messageForm" action="https://getform.io/f/anlknpma" method="POST">
+
+      <!-- The input field where users type their message -->
+      <input
+        type="text"
+        name="message"
+        placeholder="Type your message..."
+        required
+      />
+
+      <!-- Optional: hidden field -->
+      <input type="hidden" name="source" value="github-page">
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Optional status message -->
+    <p id="status" style="font-size: 14px; color: green; display: none;">
+      Thank you! Your message was submitted.
+    </p>
+  </div>
+
+  <script>
+    // Optional JS to show confirmation message without leaving page
+    document.getElementById("messageForm").addEventListener("submit", function(e) {
+      document.getElementById("status").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
